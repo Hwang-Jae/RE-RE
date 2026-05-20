@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NVH 그룹 RE Project</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Chosen Palette: Corporate Slate & Eco Emerald -->
+    <!-- Application Structure Plan: The SPA is structured as an interactive executive dashboard. It begins with the high-level context (Why do this?), moves into a dynamic financial calculator (What is the value?), details the step-by-step execution plan (How do we do it?), and concludes with expected outcomes. This structure transforms a static proposal into an interactive business case tool, allowing decision-makers to simulate outcomes and understand the secure process flow non-linearly. -->
+    <!-- Visualization & Content Choices: 1) Context Cards -> Goal: Inform -> Method: Interactive flip/hover cards -> Justification: Breaks down policy/ESG info into digestible chunks. 2) Financial Calculator & Charts -> Goal: Compare & Change -> Method: HTML Inputs + Chart.js Bar & Doughnut -> Justification: Allows users to input actual inventory numbers to instantly see financial benefits (Disposal Savings + Tax Relief), proving the business case dynamically. 3) Process Flow -> Goal: Organize -> Method: Interactive Timeline (HTML/JS) -> Justification: Clearly maps the 6 steps, emphasizing security without overwhelming the user with text. NO SVG/Mermaid used. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; background-color: #f8fafc; }
+        .chart-container { 
+            position: relative; 
+            width: 100%; 
+            max-width: 600px; 
+            margin-left: auto; 
+            margin-right: auto; 
+            height: 300px; 
+            max-height: 400px; 
+        }
+        @media (min-width: 768px) { 
+            .chart-container { height: 350px; } 
+        }
+        .process-btn.active {
+            background-color: #10b981;
+            color: white;
+            border-color: #10b981;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+    <nav class="bg-slate-900 text-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <span class="text-2xl">&#x1F30D;</span>
+                <span class="font-bold text-xl tracking-tight">NVH Group RE Project Dashboard</span>
+            </div>
+            <div class="text-sm text-slate-300 hidden sm:block">
+                문서번호: NVH-ESG-2026-05 | 기준일: 2026.05.20
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+        <header class="text-center max-w-3xl mx-auto">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4">NVH RE: Project<br><span class="text-emerald-600">RE:Cycle, RE:Connect: IT 자산을 재사용(Cycle)하여 세상과 연결(Connect)한다는 의미</span></h1>
+            <p class="text-lg text-slate-600">본 대시보드는 NVH 그룹의 노후 전산장비를 단순 폐기하는 대신 기부했을 때 발생하는 재무적 이익과 사회적 가치를 시뮬레이션하고, 안전한 정보보안을 보장하는 실행 프로세스를 제공합니다.</p>
+        </header>
+
+        <section id="context-section" class="bg-white rounded-2xl shadow-sm p-6 border border-slate-100">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-slate-800 flex items-center gap-2"><span class="text-xl">&#x1F4CB;</span> 1. 추진 배경 및 목적</h2>
+                <p class="text-slate-600 mt-2">이 섹션은 기안서의 핵심 배경을 요약합니다. 정부 정책 변화, ESG 평가 대응, 재무적 이점에 대한 핵심 동인을 파악할 수 있습니다.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-slate-50 rounded-xl p-5 border border-slate-200 hover:shadow-md transition-shadow">
+                    <div class="text-3xl mb-3">&#x1F3DB;️</div>
+                    <h3 class="font-bold text-lg mb-2 text-slate-900">정부 정책 및 환경</h3>
+                    <ul class="text-sm text-slate-600 space-y-2 list-disc list-inside">
+                        <li>순환경제사회 전환 촉진법 부합</li>
+                        <li>단순 소각/매립형 폐기 탈피</li>
+                        <li>친환경 재자원화(Refurbish) 도입</li>
+                    </ul>
+                </div>
+                <div class="bg-slate-50 rounded-xl p-5 border border-slate-200 hover:shadow-md transition-shadow">
+                    <div class="text-3xl mb-3">&#x1F33F;</div>
+                    <h3 class="font-bold text-lg mb-2 text-slate-900">ESG 및 사회적 가치</h3>
+                    <ul class="text-sm text-slate-600 space-y-2 list-disc list-inside">
+                        <li>연말 탄소 절감 확인서 확보</li>
+                        <li>정보 취약 계층 디지털 격차 해소</li>
+                        <li>사회적 기업 연계 CSR 실현</li>
+                    </ul>
+                </div>
+                <div class="bg-slate-50 rounded-xl p-5 border border-slate-200 hover:shadow-md transition-shadow">
+                    <div class="text-3xl mb-3">&#x1F4B0;</div>
+                    <h3 class="font-bold text-lg mb-2 text-slate-900">비용 절감 및 혜택</h3>
+                    <ul class="text-sm text-slate-600 space-y-2 list-disc list-inside">
+                        <li>기존 유상 폐기 비용 전액 절감</li>
+                        <li>기부금 영수증 발급 확보</li>
+                        <li>법인세 감면 등 세제 혜택 도모</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="economics-section" class="bg-white rounded-2xl shadow-sm p-6 border border-slate-100">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-slate-800 flex items-center gap-2"><span class="text-xl">&#x1F4B9;</span> 2. 경제성 분석 시뮬레이터</h2>
+                <p class="text-slate-600 mt-2">사업장별 불용 재고 수량을 하단에 입력하여 실시간으로 재무적 이익(폐기 비용 절감액 및 법인세 감면 추정액)을 계산해 보십시오. 원본 기획안의 추정치를 인터랙티브하게 검증할 수 있습니다.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                
+                <div class="lg:col-span-5 bg-slate-50 rounded-xl p-6 border border-slate-200">
+                    <h3 class="font-bold text-lg mb-4 border-b pb-2">예상 기부 수량 입력</h3>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <label class="font-medium text-slate-700 flex items-center gap-2"><span class="text-lg">&#x1F4BB;</span> 노트북</label>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs text-slate-500">(대당 5만/폐기 1.5만)</span>
+                                <input type="number" id="input-laptop" value="60" min="0" class="w-20 p-2 border border-slate-300 rounded text-right focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <label class="font-medium text-slate-700 flex items-center gap-2"><span class="text-lg">&#x1F5A5;</span> 데스크탑</label>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs text-slate-500">(대당 3만/폐기 1.5만)</span>
+                                <input type="number" id="input-desktop" value="40" min="0" class="w-20 p-2 border border-slate-300 rounded text-right focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <label class="font-medium text-slate-700 flex items-center gap-2"><span class="text-lg">&#x1F5B5;</span> 모니터</label>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs text-slate-500">(대당 5천/폐기 5천)</span>
+                                <input type="number" id="input-monitor" value="20" min="0" class="w-20 p-2 border border-slate-300 rounded text-right focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-200">
+                        <div class="bg-emerald-50 text-emerald-800 p-4 rounded-lg border border-emerald-100">
+                            <p class="text-sm font-bold mb-1">총 재무적 이익 가치</p>
+                            <p class="text-3xl font-extrabold" id="total-benefit-display">2,460,000 원</p>
+                            <p class="text-xs mt-2 text-emerald-600">* 법인세율 20% 가정 적용</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col justify-center items-center">
+                        <h4 class="text-sm font-bold text-slate-500 mb-2 w-full text-center">대당 가치 비교 (단위: 원)</h4>
+                        <div class="chart-container">
+                            <canvas id="unitChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col justify-center items-center">
+                        <h4 class="text-sm font-bold text-slate-500 mb-2 w-full text-center">총 발생 가치 구성 (단위: 원)</h4>
+                        <div class="chart-container">
+                            <canvas id="benefitChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="process-section" class="bg-white rounded-2xl shadow-sm p-6 border border-slate-100">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-slate-800 flex items-center gap-2"><span class="text-xl">&#x2699;</span> 3. 기부 프로세스 및 보안 체계</h2>
+                <p class="text-slate-600 mt-2">정보 유출을 방지하고 ESG 실적 증빙을 명확히 하기 위한 6단계 표준 프로세스입니다. 각 단계를 클릭하여 담당 부서 및 주요 수행 사항을 확인하세요.</p>
+            </div>
+
+            <div class="flex overflow-x-auto hide-scrollbar gap-3 pb-4 mb-4 border-b border-slate-100">
+                <button class="process-btn active flex-shrink-0 px-4 py-2 rounded-full border border-slate-300 font-medium text-sm transition-colors" data-step="0">ⓐ 리스트업</button>
+                <button class="process-btn flex-shrink-0 px-4 py-2 rounded-full border border-slate-300 font-medium text-sm transition-colors" data-step="1">ⓑ 리스트 송부</button>
+                <button class="process-btn flex-shrink-0 px-4 py-2 rounded-full border border-slate-300 font-medium text-sm transition-colors" data-step="2">ⓒ 일정 협의</button>
+                <button class="process-btn flex-shrink-0 px-4 py-2 rounded-full border border-slate-300 font-medium text-sm transition-colors" data-step="3">ⓓ 인수 및 보안</button>
+                <button class="process-btn flex-shrink-0 px-4 py-2 rounded-full border border-slate-300 font-medium text-sm transition-colors" data-step="4">ⓔ 증빙 발급</button>
+                <button class="process-btn flex-shrink-0 px-4 py-2 rounded-full border border-slate-300 font-medium text-sm transition-colors" data-step="5">ⓕ 탄소확인서</button>
+            </div>
+
+            <div class="bg-slate-800 text-white rounded-xl p-6 min-h-[200px] flex flex-col justify-center transition-all duration-300" id="process-detail-card">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="text-3xl" id="process-icon">&#x1F4CB;</span>
+                    <h3 class="text-xl font-bold text-emerald-400" id="process-title">ⓐ 불용 재고(폐기 대상품) 리스트업</h3>
+                </div>
+                <p class="text-slate-300 mb-4 text-lg" id="process-desc">각 사업장(본사, 공장, 연구소 등)별 불용 처리 대상 전산장비 수합 및 실사 수행.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-auto">
+                    <div class="bg-slate-700/50 p-3 rounded border border-slate-600">
+                        <span class="block text-xs text-slate-400 mb-1">담당 부서</span>
+                        <span class="font-medium" id="process-dept">NVH ICT 기획팀</span>
+                    </div>
+                    <div class="bg-slate-700/50 p-3 rounded border border-slate-600">
+                        <span class="block text-xs text-slate-400 mb-1">핵심 산출물/조치</span>
+                        <span class="font-medium" id="process-output">불용 자산 폐기 대상 리스트</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-emerald-600 text-white rounded-xl p-6 shadow-sm">
+                <h3 class="text-xl font-bold mb-3 flex items-center gap-2"><span class="text-2xl">&#x1F512;</span> 완벽한 정보보안</h3>
+                <p class="text-emerald-100">단순 폐기가 아닌 공식 천공 확인서(또는 디가우징) 확보를 통해 사내 중요 데이터 유출을 원천 차단합니다.</p>
+            </div>
+            <div class="bg-blue-600 text-white rounded-xl p-6 shadow-sm">
+                <h3 class="text-xl font-bold mb-3 flex items-center gap-2"><span class="text-2xl">&#x1F30F;</span> ESG 지표 개선</h3>
+                <p class="text-blue-100">자원 순환율 증가 및 탄소 배출 저감 정량 지표 확보로 지속가능경영보고서 공시 데이터베이스를 확충합니다.</p>
+            </div>
+            <div class="bg-indigo-600 text-white rounded-xl p-6 shadow-sm">
+                <h3 class="text-xl font-bold mb-3 flex items-center gap-2"><span class="text-2xl">&#x1F4C8;</span> 재무 효율성 극대화</h3>
+                <p class="text-indigo-100">불필요한 현금 지출(폐기비용)을 방어하고, 기부금 손금산입을 통한 세액공제를 적용하여 실리를 획득합니다.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const CONSTANTS = {
+            LAPTOP: { val: 50000, disp: 15000 },
+            DESKTOP: { val: 30000, disp: 15000 },
+            MONITOR: { val: 5000, disp: 5000 },
+            TAX_RATE: 0.20
+        };
+
+        const elements = {
+            inLaptop: document.getElementById('input-laptop'),
+            inDesktop: document.getElementById('input-desktop'),
+            inMonitor: document.getElementById('input-monitor'),
+            dispTotal: document.getElementById('total-benefit-display')
+        };
+
+        let unitChartInstance = null;
+        let benefitChartInstance = null;
+
+        function initCharts() {
+            const ctxUnit = document.getElementById('unitChart').getContext('2d');
+            unitChartInstance = new Chart(ctxUnit, {
+                type: 'bar',
+                data: {
+                    labels: ['노트북', '데스크탑', '모니터'],
+                    datasets: [
+                        { label: '기부 산정 가치', data: [CONSTANTS.LAPTOP.val, CONSTANTS.DESKTOP.val, CONSTANTS.MONITOR.val], backgroundColor: '#3b82f6', borderRadius: 4 },
+                        { label: '기존 폐기 비용', data: [CONSTANTS.LAPTOP.disp, CONSTANTS.DESKTOP.disp, CONSTANTS.MONITOR.disp], backgroundColor: '#ef4444', borderRadius: 4 }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } },
+                    scales: { y: { beginAtZero: true, ticks: { callback: v => (v/10000) + '만' } } }
+                }
+            });
+
+            const ctxBenefit = document.getElementById('benefitChart').getContext('2d');
+            benefitChartInstance = new Chart(ctxBenefit, {
+                type: 'doughnut',
+                data: {
+                    labels: ['절감된 폐기비용', '법인세 감면 혜택'],
+                    datasets: [{
+                        data: [0, 0],
+                        backgroundColor: ['#10b981', '#6366f1'],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '60%',
+                    plugins: { 
+                        legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } },
+                        tooltip: { callbacks: { label: c => ' ' + c.raw.toLocaleString() + ' 원' } }
+                    }
+                }
+            });
+        }
+
+        function updateCalculator() {
+            const qL = parseInt(elements.inLaptop.value) || 0;
+            const qD = parseInt(elements.inDesktop.value) || 0;
+            const qM = parseInt(elements.inMonitor.value) || 0;
+
+            const totalDonationValue = (qL * CONSTANTS.LAPTOP.val) + (qD * CONSTANTS.DESKTOP.val) + (qM * CONSTANTS.MONITOR.val);
+            const totalDisposalCost = (qL * CONSTANTS.LAPTOP.disp) + (qD * CONSTANTS.DESKTOP.disp) + (qM * CONSTANTS.MONITOR.disp);
+            
+            const taxBenefit = totalDonationValue * CONSTANTS.TAX_RATE;
+            const netBenefit = totalDisposalCost + taxBenefit;
+
+            elements.dispTotal.textContent = netBenefit.toLocaleString() + ' 원';
+
+            if (benefitChartInstance) {
+                benefitChartInstance.data.datasets[0].data = [totalDisposalCost, taxBenefit];
+                benefitChartInstance.update();
+            }
+        }
+
+        const processData = [
+            { icon: '&#x1F4CB;', title: 'ⓐ 불용 재고(폐기 대상품) 리스트업', desc: '각 사업장(본사, 공장, 연구소 등)별 불용 처리 대상 전산장비 수합 및 실사 수행.', dept: 'NVH ICT 기획팀', out: '불용 자산 폐기 대상 리스트' },
+            { icon: '&#x1F4E4;', title: 'ⓑ 업체 담당자에게 수량과 리스트 송부', desc: '기부 전문 사회적 기업 또는 사회공헌 파트너 기관의 담당자에게 정리된 리스트와 수량 전달.', dept: 'NVH ICT 기획팀', out: '장비 종류별 수량 및 스펙 상세' },
+            { icon: '&#x1F4C5;', title: 'ⓒ 수거 일정 협의', desc: '사내 보안 규정 및 작업 환경을 고려하여 안전한 반출을 위한 수거 차량 진입 및 상차 일정 조율.', dept: 'NVH ICT 기획팀 / 수거 업체', out: '반출 일시, 동선, 엘리베이터 사용 협조' },
+            { icon: '&#x1F510;', title: 'ⓓ 방문 시 보안 서약서 및 인수증 제공', desc: '수거 업체 방문 시 현장에서 기업 정보 유출 방지를 위한 보안 서약서 작성 및 최종 인계 수량 인수증 교환.', dept: 'NVH ICT 기획팀 / 수거 업체 현장 총괄', out: '보안 서약서, 기기 인수증, 저장매체 밀봉' },
+            { icon: '&#x1F4C4;', title: 'ⓔ 천공 확인서 및 기부금 영수증 발급', desc: '수거 완료 후 하드디스크 물리적 파쇄 처리 확인서 수령 및 기재부 지정 단체를 통한 기부금 영수증 발급.', dept: '수거 업체 ➔ NVH ICT 기획팀', out: '데이터 천공 확인서, 법정 기부금 영수증' },
+            { icon: '&#x1F333;', title: 'ⓕ 탄소 절감 확인서 발급', desc: '기부 장비가 재자원화됨에 따라 저감된 이산화탄소 배출량을 산출하여 연말 성과로 발급받음.', dept: '수거/기부 기관 ➔ NVH ICT 기획팀', out: '탄소 절감 확인서 (ESG 공시 데이터)' }
+        ];
+
+        function setupProcessFlow() {
+            const btns = document.querySelectorAll('.process-btn');
+            btns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    btns.forEach(b => b.classList.remove('active'));
+                    e.target.classList.add('active');
+                    
+                    const stepIdx = parseInt(e.target.getAttribute('data-step'));
+                    const data = processData[stepIdx];
+                    
+                    const card = document.getElementById('process-detail-card');
+                    card.style.opacity = 0;
+                    
+                    setTimeout(() => {
+                        document.getElementById('process-icon').innerHTML = data.icon;
+                        document.getElementById('process-title').textContent = data.title;
+                        document.getElementById('process-desc').textContent = data.desc;
+                        document.getElementById('process-dept').textContent = data.dept;
+                        document.getElementById('process-output').textContent = data.out;
+                        card.style.opacity = 1;
+                    }, 200);
+                });
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initCharts();
+            updateCalculator();
+            setupProcessFlow();
+
+            elements.inLaptop.addEventListener('input', updateCalculator);
+            elements.inDesktop.addEventListener('input', updateCalculator);
+            elements.inMonitor.addEventListener('input', updateCalculator);
+        });
+
+    </script>
+</body>
+</html>
